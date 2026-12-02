@@ -1,0 +1,11 @@
+# Outlet WireGuard interface (PC or router). Generate keys with: wg genkey | tee priv | wg pubkey > pub
+[Interface]
+Address = 10.70.0.1/24
+ListenPort = 51820
+PrivateKey = <OUTLET_PRIVATE_KEY>
+
+# One [Peer] per owner phone. AllowedIPs = that phone's tunnel address only.
+[Peer]
+# Owner phone 1
+PublicKey = <PHONE1_PUBLIC_KEY>
+AllowedIPs = 10.70.0.10/32

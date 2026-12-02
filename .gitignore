@@ -155,3 +155,18 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Offline POS
+node_modules/
+dist/
+dist-electron/
+release/
+*.db
+*.db-wal
+*.db-shm
+.env
+*.log
+coverage/
+apps/mobile/.expo/
+apps/mobile/android/
+apps/mobile/ios/
