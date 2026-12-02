@@ -10,7 +10,7 @@ The owner sees live sales, staff activity and alerts on a phone app over an encr
 | Owner phone app (Expo React Native) | `apps/mobile` | ✅ done (typechecks, Android bundle builds; APK via EAS) |
 | Windows service, firewall, VPN guides | `deployment/`, `docs/` | ✅ done |
 
-Docs: **docs/INSTALL.md** (outlet installation checklist) · **docs/BUILD.md** (installer & APK) · **docs/TEST-CHECKLIST.md** · **HANDOFF.md** (status & next steps).
+Docs: **docs/HOW-IT-WORKS.md** (how the software is used) · **docs/DEPLOYMENT.md** (build & install step by step) · **docs/INSTALL.md** (outlet checklist) · **docs/BUILD.md** (installer & APK) · **docs/TEST-CHECKLIST.md** · **HANDOFF.md** (status & next steps).
 
 ## Quick start (developer)
 ```bash
