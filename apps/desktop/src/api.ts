@@ -85,8 +85,8 @@ export async function printLines(lines: ReceiptLine[], printerName?: string) {
 
 /** ₹ display for integer paise. */
 export function inr(paise: number | null | undefined): string {
-  const v = (paise ?? 0) / 100;
-  return '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const v = Math.abs(paise ?? 0) / 100;
+  return ((paise ?? 0) < 0 ? '−₹' : '₹') + v.toLocaleString('en-IN', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
 /** Parse a rupee string ("120", "99.50") into paise. */
 export function toPaise(s: string): number {
