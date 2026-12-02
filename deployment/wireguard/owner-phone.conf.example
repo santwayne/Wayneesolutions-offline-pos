@@ -1,0 +1,10 @@
+[Interface]
+Address = 10.70.0.10/32
+PrivateKey = <PHONE1_PRIVATE_KEY>
+
+[Peer]
+PublicKey = <OUTLET_PUBLIC_KEY>
+Endpoint = <OUTLET_PUBLIC_IP>:51820
+# Route only the POS address through the tunnel — the phone's normal internet is untouched.
+AllowedIPs = 10.70.0.1/32
+PersistentKeepalive = 25

@@ -6,11 +6,11 @@ The owner sees live sales, staff activity and alerts on a phone app over an encr
 | Part | Path | Status |
 |---|---|---|
 | Local billing API (Express + SQLite) | `apps/local-api` | ✅ done, 21 tests passing |
-| Counter billing app (Electron + React) | `apps/desktop` | 🚧 in progress |
-| Owner phone app (Expo React Native) | `apps/mobile` | ⏳ to do |
-| Windows service, firewall, VPN guides | `deployment/` | ⏳ to do |
+| Counter billing app (Electron + React) | `apps/desktop` | ✅ done (tested in browser; Windows installer to be built on Windows) |
+| Owner phone app (Expo React Native) | `apps/mobile` | ✅ done (typechecks, Android bundle builds; APK via EAS) |
+| Windows service, firewall, VPN guides | `deployment/`, `docs/` | ✅ done |
 
-See **HANDOFF.md** for exactly what is built and what is left.
+Docs: **docs/INSTALL.md** (outlet installation checklist) · **docs/BUILD.md** (installer & APK) · **docs/TEST-CHECKLIST.md** · **HANDOFF.md** (status & next steps).
 
 ## Quick start (developer)
 ```bash
