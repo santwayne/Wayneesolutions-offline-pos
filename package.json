@@ -1,0 +1,13 @@
+{
+  "name": "offline-pos",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["packages/*", "apps/local-api", "apps/desktop"],
+  "scripts": {
+    "build": "npm run build -w packages/shared && npm run build -w apps/local-api && npm run build -w apps/desktop",
+    "test": "npm test -w apps/local-api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev -w apps/local-api",
+    "dev:desktop": "npm run dev -w apps/desktop"
+  }
+}

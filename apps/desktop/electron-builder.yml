@@ -1,0 +1,26 @@
+appId: com.wayneesolutions.offlinepos
+productName: Offline POS
+copyright: Wayne E Solutions
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+extraMetadata:
+  main: dist-electron/main.js
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+  - "**/node_modules/@pos/local-api/**"
+npmRebuild: true
+win:
+  target: nsis
+  # Code signing: set CSC_LINK / CSC_KEY_PASSWORD in the build environment (see docs/BUILD.md).
+  publisherName: Wayne E Solutions
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  runAfterFinish: true
