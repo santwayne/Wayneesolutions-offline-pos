@@ -8,9 +8,14 @@ import pino from 'pino';
  */
 export function createLogger(dataDir: string | null) {
   const redact = { paths: ['req.headers.authorization', 'req.headers["x-device-token"]', '*.password', '*.pin', '*.token'], remove: true };
-  if (!dataDir) return pino({ level: process.env.POS_LOG_LEVEL || 'silent', redact });
-  const dir = path.join(dataDir, 'logs');
-  fs.mkdirSync(dir, { recursive: true });
-  return pino({ level: process.env.POS_LOG_LEVEL || 'info', redact }, pino.destination({ dest: path.join(dir, 'api.log'), sync: false, mkdir: true }));
+  const level = process.env.POS_LOG_LEVEL || 'info';
+  const streams: pino.StreamEntry[] = [];
+  if (process.stdout?.writable) streams.push({ stream: process.stdout, level: level as pino.Level });
+  if (dataDir) {
+    const dir = path.join(dataDir, 'logs');
+    fs.mkdirSync(dir, { recursive: true });
+    streams.push({ stream: pino.destination({ dest: path.join(dir, 'api.log'), sync: true }), level: level as pino.Level });
+  }
+  return pino({ level, redact }, pino.multistream(streams));
 }
 export type Logger = ReturnType<typeof createLogger>;

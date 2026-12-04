@@ -29,7 +29,7 @@ function spawnApi() {
   const entry = require.resolve('@pos/local-api/dist/server.js').replace('app.asar', 'app.asar.unpacked');
   apiProc = fork(entry, [], {
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', POS_PORT: String(API_PORT) },
-    stdio: 'ignore',
+    stdio: 'pipe',
   });
   apiProc.on('exit', (code) => {
     apiProc = null;
