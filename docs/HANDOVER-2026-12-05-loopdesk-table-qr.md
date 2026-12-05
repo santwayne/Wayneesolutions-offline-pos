@@ -196,6 +196,7 @@ POS sirf **bahar** HTTPS call karta hai. Internet par koi naya port nahi khulta,
 ## 8. Code kahan hai
 
 **Loopdesk (PR 1)**
+
 | File | Kaam |
 |---|---|
 | `prisma/schema.prisma` | Naye models aur fields (section 3) |
@@ -211,6 +212,7 @@ POS sirf **bahar** HTTPS call karta hai. Internet par koi naya port nahi khulta,
 | `docs/TABLE-ORDERING.md` | Restaurant/support ke liye guide |
 
 **Offline POS (PR 2)**
+
 | File | Kaam |
 |---|---|
 | `apps/local-api/migrations/002_loopdesk_qr.sql` | `qr_inbox` table |
