@@ -7,6 +7,7 @@ import Billing from './screens/Billing';
 import Bills from './screens/Bills';
 import Shift from './screens/Shift';
 import Admin from './screens/Admin';
+import QrInbox from './components/QrInbox';
 
 type Tab = 'billing' | 'bills' | 'shift' | 'admin';
 
@@ -18,6 +19,7 @@ export default function App() {
   const [business, setBusiness] = useState('');
   const [tab, setTab] = useState<Tab>('billing');
   const [shiftOpen, setShiftOpen] = useState<boolean | null>(null);
+  const [printer, setPrinter] = useState<string | undefined>(undefined);
 
   const checkSetup = () =>
     get<{ needsSetup: boolean }>('/setup/status')
@@ -34,7 +36,7 @@ export default function App() {
 
   useEffect(() => {
     if (!user) return;
-    get('/auth/me').then((m) => setBusiness(m.business)).catch(() => undefined);
+    get('/auth/me').then((m) => { setBusiness(m.business); setPrinter(m.printerName || undefined); }).catch(() => undefined);
     get('/pos/shift').then((s) => setShiftOpen(!!s)).catch(() => setShiftOpen(false));
   }, [user, tab]);
 
@@ -81,6 +83,7 @@ export default function App() {
             <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>
           ))}
         </nav>
+        <QrInbox printerName={printer} />
         <div className="who">
           <span className={`dot ${shiftOpen ? 'on' : 'off'}`} title={shiftOpen ? 'Shift open' : 'No open shift'} />
           {user.displayName} · {user.role}

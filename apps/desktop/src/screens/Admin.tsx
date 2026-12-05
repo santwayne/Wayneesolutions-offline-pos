@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { get, inr, patch, post, put, toPaise, today, type SessionUser } from '../api';
-import { Empty, Field, Modal, attempt, useLoad } from '../components/ui';
+import { Empty, Field, Modal, attempt, toast, useLoad } from '../components/ui';
 
-type Tab = 'reports' | 'menu' | 'tables' | 'stock' | 'users' | 'phones' | 'backups' | 'settings';
+type Tab = 'reports' | 'menu' | 'tables' | 'stock' | 'users' | 'phones' | 'loopdesk' | 'backups' | 'settings';
 const TABS: [Tab, string][] = [
   ['reports', 'Reports'],
   ['menu', 'Menu'],
@@ -11,6 +11,7 @@ const TABS: [Tab, string][] = [
   ['stock', 'Stock & purchases'],
   ['users', 'Staff'],
   ['phones', 'Owner phones'],
+  ['loopdesk', 'Loopdesk QR orders'],
   ['backups', 'Backups'],
   ['settings', 'Settings'],
 ];
@@ -31,9 +32,81 @@ export default function Admin({ user }: { user: SessionUser }) {
         {tab === 'stock' && <Stock />}
         {tab === 'users' && <Users me={user} />}
         {tab === 'phones' && <Phones />}
+        {tab === 'loopdesk' && <LoopdeskLink />}
         {tab === 'backups' && <Backups />}
         {tab === 'settings' && <Settings />}
       </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Loopdesk table QR orders
+
+function LoopdeskLink() {
+  const [st, reload] = useLoad(() => get('/admin/loopdesk'), []);
+  const [url, setUrl] = useState('');
+  const [key, setKey] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (st?.url) setUrl(st.url);
+  }, [st?.url]);
+  if (!st) return <p>Loading…</p>;
+  const save = async () => {
+    setBusy(true);
+    if (await attempt(() => put('/admin/loopdesk', { url, key: key || null }), 'Saved')) {
+      setKey('');
+      await attempt(() => post('/admin/loopdesk/sync'));
+      reload();
+    }
+    setBusy(false);
+  };
+  const sync = async () => {
+    setBusy(true);
+    const r = await attempt(() => post('/admin/loopdesk/sync'));
+    if (r?.result?.ok) toast('Connected to Loopdesk');
+    else if (r?.result?.error) toast(r.result.error, 'err');
+    reload();
+    setBusy(false);
+  };
+  const unlink = async () => {
+    if (!window.confirm('Stop taking table QR orders on this computer?')) return;
+    await attempt(() => post('/admin/loopdesk/unlink'), 'Unlinked');
+    setKey('');
+    reload();
+  };
+  const ok = st.lastOkAt && Date.now() - new Date(st.lastOkAt).getTime() < 2 * 60_000;
+  return (
+    <div className="narrow-page">
+      <h2>Loopdesk QR orders</h2>
+      <div className="panel">
+        <p className="muted">
+          Diners scan the QR on their table and order from their phone (Loopdesk AI). The order pops up here with a ring:
+          <b> Accept</b> puts it on the table and prints the KOT. Your menu and tables are sent to Loopdesk automatically.
+          Billing never needs the internet; only QR orders wait when it's down.
+        </p>
+        <Field label="Loopdesk address" hint="From Loopdesk → Table orders → POS link">
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://app.loopdeskai.wayneesolutions.com" />
+        </Field>
+        <Field label="POS key" hint={st.linked ? `Saved (${st.keyPrefix}…). Paste a new key only to replace it.` : 'Starts with lpos_'}>
+          <input value={key} onChange={(e) => setKey(e.target.value)} placeholder={st.linked ? 'lpos_… (leave empty to keep)' : 'lpos_…'} autoComplete="off" />
+        </Field>
+        <div className="row gap">
+          <button className="btn primary" disabled={busy || !url.trim() || (!st.linked && !key.trim())} onClick={save}>Save & connect</button>
+          {st.linked && <button className="btn" disabled={busy} onClick={sync}>Check now</button>}
+          {st.linked && <button className="btn ghost" onClick={unlink}>Unlink</button>}
+        </div>
+      </div>
+      {st.linked && (
+        <div className="panel">
+          <h3>Status</h3>
+          <p>
+            {ok ? <span className="ok-text">● Connected</span> : <span className="err-text">● Not connected</span>}
+            {st.lastOkAt && <span className="muted"> · last contact {new Date(st.lastOkAt).toLocaleString('en-IN')}</span>}
+          </p>
+          {st.lastError && <p className="err-text">{st.lastError}</p>}
+          <p className="muted">Menu sent: {st.menuSentAt ? new Date(st.menuSentAt).toLocaleString('en-IN') : 'not yet'} · Waiting at the counter: {st.pending}</p>
+        </div>
+      )}
     </div>
   );
 }

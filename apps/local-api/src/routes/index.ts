@@ -11,6 +11,7 @@ import * as catalog from '../services/catalog';
 import * as reports from '../services/reports';
 import * as backup from '../services/backup';
 import * as printing from '../services/printing';
+import * as loopdesk from '../services/loopdesk';
 import { audit } from '../services/audit';
 import { EDITABLE_SETTINGS, allSettings, getSetting, setSetting } from '../services/settings';
 
@@ -230,9 +231,43 @@ export function buildRoutes(ctx: AppContext): Router {
   r.get('/pos/receipt/invoice/:id', ...pos, (req, res) => res.json(printing.invoiceReceipt(ctx, id.parse(req.params.id))));
   r.get('/pos/receipt/kot/:id', ...pos, (req, res) => res.json(printing.kotReceipt(ctx, id.parse(req.params.id))));
 
+  // ------------------------------------------------------------ Loopdesk table QR orders (counter)
+  r.get('/pos/qr-inbox', ...pos, (_req, res) => res.json(loopdesk.listInbox(ctx)));
+  r.post('/pos/qr-inbox/:id/accept', ...pos, asyncH(async (req, res) => {
+    const a = loopdesk.accept(ctx, req.user!, id.parse(req.params.id));
+    const print = a.kotId
+      ? await printing.print(ctx, printing.kotReceipt(ctx, a.kotId)).catch((e) => ({ printedBy: 'error', error: e.message, lines: printing.kotReceipt(ctx, a.kotId!) }))
+      : null;
+    res.json({ ...a, print });
+  }));
+  r.post('/pos/qr-inbox/:id/reject', ...pos, (req, res) => {
+    const b = z.object({ reason: z.string().max(120).default('') }).parse(req.body);
+    loopdesk.reject(ctx, req.user!, id.parse(req.params.id), b.reason);
+    res.json({ ok: true });
+  });
+  r.post('/pos/qr-inbox/:id/seen', ...pos, (req, res) => {
+    loopdesk.seen(ctx, req.user!, id.parse(req.params.id));
+    res.json({ ok: true });
+  });
+
   // ------------------------------------------------------------ admin (outlet PC only)
   const admin = [localOnly, authed, requireRole('admin')];
   r.get('/admin/settings', ...admin, (_req, res) => res.json(allSettings(ctx)));
+  // Loopdesk table QR ordering link (the key is never sent back, only its first characters).
+  r.get('/admin/loopdesk', ...admin, (_req, res) => res.json(loopdesk.status(ctx)));
+  r.put('/admin/loopdesk', ...admin, (req, res) => {
+    const b = z.object({ url: z.string().min(8).max(200), key: z.string().max(100).nullish() }).parse(req.body);
+    loopdesk.saveLink(ctx, req.user!, b);
+    res.json(loopdesk.status(ctx));
+  });
+  r.post('/admin/loopdesk/sync', ...admin, asyncH(async (_req, res) => {
+    const s = await loopdesk.syncOnce(ctx);
+    res.json({ ...loopdesk.status(ctx), result: s });
+  }));
+  r.post('/admin/loopdesk/unlink', ...admin, (req, res) => {
+    loopdesk.unlink(ctx, req.user!);
+    res.json(loopdesk.status(ctx));
+  });
   r.put('/admin/settings', ...admin, (req, res) => {
     const b = z.record(z.string().max(300)).parse(req.body);
     for (const [k, v] of Object.entries(b)) {

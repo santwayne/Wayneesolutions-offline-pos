@@ -19,5 +19,11 @@ Built from "Offline_POS_Remote_Monitoring_Developer_Guide.docx" for a restaurant
 3. Test the exact thermal printer + cash drawer model.
 4. Week-long pilot at one outlet (guide milestone M6) before selling widely.
 
+## Loopdesk table QR orders (5 Dec 2026)
+Diners order from the table QR in Loopdesk; the POS pulls orders every 5 s (outbound only), the cashier accepts → order on the
+table + KOT. Menu and tables are pushed to Loopdesk automatically. Migration `002_loopdesk_qr.sql` (table `qr_inbox`),
+service `src/services/loopdesk.ts`, routes `/pos/qr-inbox*` and `/admin/loopdesk*`, desktop `components/QrInbox.tsx` and
+Admin → Loopdesk QR orders. Needs Loopdesk PR "Table QR ordering" (santwayne/loopdeskai-software) deployed first.
+
 ## Possible V2
 Multiple counters on one outlet, WhatsApp daily summary to the owner, Petpooja-style online order import, multi-outlet view.
