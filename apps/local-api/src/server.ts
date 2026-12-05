@@ -7,6 +7,7 @@ import type { AppContext } from './context';
 import { createApp } from './app';
 import { loadOrCreateJwtSecret } from './services/auth';
 import { startBackupScheduler } from './services/backup';
+import { startLoopdeskSync } from './services/loopdesk';
 
 /**
  * Local POS API. Binds to 127.0.0.1 and, optionally, the VPN interface address (POS_VPN_BIND).
@@ -26,6 +27,8 @@ export function start() {
     }),
   );
   startBackupScheduler(ctx);
+  // Loopdesk table QR orders: outbound polling only; does nothing until linked in Admin.
+  startLoopdeskSync(ctx);
   const shutdown = () => {
     logger.info('shutting down');
     servers.forEach((s) => s.close());

@@ -192,3 +192,19 @@ table input, table select { padding: 6px 8px; }
 .toasts { position: fixed; top: 66px; right: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 100; }
 .toast { background: #1e1b2e; color: #fff; padding: 11px 16px; border-radius: 9px; box-shadow: 0 6px 20px rgba(0,0,0,.2); max-width: 420px; }
 .toast.err { background: var(--red); }
+
+/* Loopdesk table QR orders */
+.qr-pill { font: inherit; font-weight: 700; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.qr-pill.hot { background: #f59e0b; border-color: #f59e0b; color: #1e1b2e; animation: qr-pulse 1.2s ease-in-out infinite; }
+@keyframes qr-pulse { 50% { box-shadow: 0 0 0 6px rgba(245,158,11,.35); } }
+.qr-drawer { position: fixed; top: 64px; right: 14px; width: 380px; max-height: calc(100vh - 80px); overflow: auto; z-index: 50; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(24,34,58,.18); padding: 12px; color: var(--ink); }
+.qr-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.qr-card { border: 2px solid #f59e0b; border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; background: #fffbeb; }
+.qr-card.req { border-color: var(--line); background: #fff; }
+.qr-title { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+.qr-items { margin: 8px 0; padding-left: 18px; }
+.qr-items em { color: var(--muted); }
+.qr-note { background: var(--amber-soft); color: var(--amber); padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; }
+.small { font-size: 12px; }
+.ok-text { color: var(--green); font-weight: 600; }
+.err-text { color: var(--red); font-weight: 600; }

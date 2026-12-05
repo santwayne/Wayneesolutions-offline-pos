@@ -122,8 +122,20 @@ The green/amber bar at the top always says whether the data is **live from the o
 - **Stock & purchases** — stock levels (for tracked items like bottles, packed goods, sweets by piece), wastage / corrections (owner alerted for reductions), purchase entry from suppliers (adds stock).
 - **Staff** — add cashiers/managers/owners, set PINs, disable people who leave.
 - **Owner phones** — show a 10-minute, one-time pairing QR; list of paired phones; **Remove** cuts a phone off instantly.
+- **Loopdesk QR orders** — link this outlet to Loopdesk table ordering (Loopdesk address + POS key from Loopdesk → Table orders → POS link). See §5a.
 - **Backups** — status, *Back up now*, restore, show recovery key (needs the admin password again).
 - **Settings** — outlet details, GSTIN/FSSAI, bill prefix, prices include GST, round-off, KOT on/off, whether cashiers may cancel, alert limits, printer, backup folder & time.
+
+### 5a. Loopdesk table QR orders (Dec 2026)
+
+Diners scan the QR on their table (Loopdesk AI add-on), see the menu and order from their phone. Payment stays at the counter.
+
+1. **Link once:** Loopdesk → Table orders → POS link → *Make key*. In the POS: Admin → **Loopdesk QR orders** → paste the Loopdesk address and the key → *Save & connect*. Status shows **● Connected**.
+2. The POS sends its **menu and tables** to Loopdesk by itself (within a minute of any change). Prices always come from the POS. In Loopdesk staff can still mark a dish *sold out* and add a description / veg tag.
+3. A new QR order rings and the orange **QR orders** button in the top bar opens a list: **Accept & send KOT** puts it on that table (joins the table's open order) and prints the KOT; **Reject** asks for a reason, which the diner sees. *Call waiter* / *Bill please* requests just need **Done**.
+4. Billing the table is the same as always.
+
+No internet: billing works as usual; QR orders wait in Loopdesk (staff can accept them on the Loopdesk *Live orders* screen). The POS only calls out to Loopdesk (HTTPS); nothing new is opened to the internet. Every accept / reject is in the audit log.
 
 ---
 

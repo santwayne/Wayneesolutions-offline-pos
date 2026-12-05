@@ -9,6 +9,7 @@ The owner sees live sales, staff activity and alerts on a phone app over an encr
 | Counter billing app (Electron + React) | `apps/desktop` | ✅ done (tested in browser; Windows installer to be built on Windows) |
 | Owner phone app (Expo React Native) | `apps/mobile` | ✅ done (typechecks, Android bundle builds; APK via EAS) |
 | Windows service, firewall, VPN guides | `deployment/`, `docs/` | ✅ done |
+| Loopdesk table QR orders (accept at the counter → KOT) | `apps/local-api/src/services/loopdesk.ts`, `apps/desktop/src/components/QrInbox.tsx` | ✅ done, 4 tests (docs/HOW-IT-WORKS.md §5a) |
 
 Docs: **docs/HOW-IT-WORKS.md** (how the software is used) · **docs/DEPLOYMENT.md** (build & install step by step) · **docs/INSTALL.md** (outlet checklist) · **docs/BUILD.md** (installer & APK) · **docs/TEST-CHECKLIST.md** · **HANDOFF.md** (status & next steps).
 
