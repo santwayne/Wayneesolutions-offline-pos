@@ -44,7 +44,7 @@ export function cleanUrl(raw: string) {
   try {
     parsed = new URL(u);
   } catch {
-    throw badRequest('Loopdesk address must look like https://app.loopdeskai.wayneesolutions.com');
+    throw badRequest('Loopdesk address must look like https://portal.loopdeskai.com');
   }
   const local = /^(localhost|127\.\d+\.\d+\.\d+)$/.test(parsed.hostname);
   if (parsed.protocol !== 'https:' && !(local && parsed.protocol === 'http:')) throw badRequest('Loopdesk address must start with https://');
