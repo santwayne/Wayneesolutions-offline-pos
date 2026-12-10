@@ -85,7 +85,7 @@ function LoopdeskLink() {
           Billing never needs the internet; only QR orders wait when it's down.
         </p>
         <Field label="Loopdesk address" hint="From Loopdesk → Table orders → POS link">
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://app.loopdeskai.wayneesolutions.com" />
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://portal.loopdeskai.com" />
         </Field>
         <Field label="POS key" hint={st.linked ? `Saved (${st.keyPrefix}…). Paste a new key only to replace it.` : 'Starts with lpos_'}>
           <input value={key} onChange={(e) => setKey(e.target.value)} placeholder={st.linked ? 'lpos_… (leave empty to keep)' : 'lpos_…'} autoComplete="off" />
